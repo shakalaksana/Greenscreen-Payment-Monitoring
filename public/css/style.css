@@ -1,0 +1,1541 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #10b981; /* Emerald Green */
+    --primary-glow: rgba(16, 185, 129, 0.15);
+    --primary-glow-heavy: rgba(16, 185, 129, 0.35);
+    
+    /* Light Mode Variables */
+    --bg-app: #f4f7f6;
+    --bg-gradient: linear-gradient(135deg, #f5f9f7 0%, #e0f2f1 100%);
+    --card-bg: rgba(255, 255, 255, 0.45);
+    --card-border: rgba(255, 255, 255, 0.35);
+    --card-border-glow: rgba(255, 255, 255, 0.6);
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --sidebar-bg: rgba(255, 255, 255, 0.35);
+    --sidebar-border: rgba(255, 255, 255, 0.25);
+    --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+    --shadow-medium: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+    
+    /* Status Colors */
+    --status-success: #10b981;
+    --status-warning: #f59e0b;
+    --status-danger: #ef4444;
+    --status-success-bg: rgba(16, 185, 129, 0.12);
+    --status-warning-bg: rgba(245, 158, 11, 0.12);
+    --status-danger-bg: rgba(239, 68, 68, 0.12);
+}
+
+body.dark-mode {
+    /* Dark Mode Variables */
+    --bg-app: #0f172a;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #022c22 100%);
+    --card-bg: rgba(15, 23, 42, 0.45);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --card-border-glow: rgba(255, 255, 255, 0.12);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --sidebar-bg: rgba(15, 23, 42, 0.35);
+    --sidebar-border: rgba(255, 255, 255, 0.04);
+    --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+    --shadow-medium: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-app);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s ease, color 0.3s ease;
+    position: relative;
+}
+
+/* Background animated liquid blobs */
+.bg-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.25;
+    animation: drift 25s infinite alternate ease-in-out;
+}
+
+body.dark-mode .blob {
+    opacity: 0.15;
+}
+
+.blob-1 {
+    top: -10%;
+    left: 10%;
+    width: 500px;
+    height: 500px;
+    background: #10b981; /* Emerald */
+    animation-duration: 20s;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: 10%;
+    width: 600px;
+    height: 600px;
+    background: #0284c7; /* Sky */
+    animation-duration: 28s;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    background: #a855f7; /* Purple */
+    animation-duration: 25s;
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        transform: translate(100px, 80px) scale(1.1) rotate(360deg);
+    }
+}
+
+/* Base Layout Wrapper */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Modern Glass Sidebar */
+.app-sidebar {
+    width: 280px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--sidebar-border);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+}
+
+.sidebar-logo i {
+    font-size: 24px;
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px var(--primary));
+}
+
+.sidebar-logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+}
+
+.menu-item a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+.menu-item a:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(4px);
+}
+
+body.dark-mode .menu-item a:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-item.active a {
+    background: var(--card-bg);
+    border-color: var(--card-border-glow);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-soft);
+}
+
+.sidebar-footer {
+    border-top: 1px solid var(--sidebar-border);
+    padding-top: 1.5rem;
+    margin-top: auto;
+}
+
+/* User Profile Widget in Sidebar */
+.user-profile-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+body.dark-mode .user-profile-widget {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--primary-glow-heavy);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: 2px solid var(--card-border-glow);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: 280px;
+    flex-grow: 1;
+    min-height: 100vh;
+    padding: 2rem 3rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top Navbar */
+.top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.page-title h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.75px;
+    color: var(--text-primary);
+}
+
+.page-title p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Liquid Glass Cards */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--card-border);
+    border-radius: 26px;
+    box-shadow: var(--shadow-glass);
+    padding: 1.75rem;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border 0.4s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.glass-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-glow);
+    box-shadow: var(--shadow-medium);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+/* Metric Cards Specific */
+.metric-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.metric-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: var(--primary-glow);
+    color: var(--primary);
+    border: 1px solid var(--card-border);
+}
+
+.metric-title {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Dark Mode Switcher Toggle */
+.theme-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 18px;
+    box-shadow: var(--shadow-soft);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    border-color: var(--card-border-glow);
+    color: var(--primary);
+}
+
+/* Buttons */
+.btn-glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-glass:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px var(--primary-glow-heavy);
+}
+
+.btn-glass-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: var(--status-danger);
+}
+
+.btn-glass-danger:hover {
+    background: var(--status-danger);
+    border-color: var(--status-danger);
+    color: white;
+}
+
+.btn-glass-primary {
+    background: var(--primary-glow-heavy);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: var(--primary);
+}
+
+.btn-glass-primary:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* Form Controls with Glass styling */
+.form-glass {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 16px !important;
+    color: var(--text-primary) !important;
+    padding: 12px 18px !important;
+    transition: all 0.3s ease !important;
+    font-size: 0.95rem !important;
+}
+
+body.dark-mode .form-glass {
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.form-glass:focus {
+    background: var(--card-bg) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px var(--primary-glow) !important;
+    outline: none !important;
+}
+
+select.form-glass option {
+    background: var(--bg-app);
+    color: var(--text-primary);
+}
+
+label.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Glass Tables */
+.table-responsive {
+    border-radius: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid var(--card-border);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    transition: cursor 0.1s ease;
+}
+
+body.dark-mode .table-responsive {
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* Scrollbar styling for WebKit (Chrome, Safari, Edge) */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+.table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+}
+.table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+body.dark-mode .table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Grabbing cursor for drag-scroll */
+.drag-scroll-container {
+    cursor: grab;
+    user-select: none;
+}
+.drag-scroll-container.active-drag {
+    cursor: grabbing;
+}
+
+.table-glass {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--text-primary);
+    background: transparent;
+    border-collapse: collapse;
+}
+
+.table-glass th {
+    background: rgba(255, 255, 255, 0.25);
+    border-bottom: 1px solid var(--card-border);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+}
+
+body.dark-mode .table-glass th {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.table-glass td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 0.95rem;
+    vertical-align: middle;
+    background: transparent;
+}
+
+.table-glass tr:last-child td {
+    border-bottom: none;
+}
+
+.table-glass tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-glass tr:hover td {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-mode .table-glass tr:hover td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Custom badges */
+.badge-status {
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-lunas {
+    background: var(--status-success-bg);
+    color: var(--status-success);
+}
+.badge-lunas::before {
+    background: var(--status-success);
+}
+
+.badge-pending {
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+}
+.badge-pending::before {
+    background: var(--status-warning);
+}
+
+.badge-belum {
+    background: var(--status-danger-bg);
+    color: var(--status-danger);
+}
+.badge-belum::before {
+    background: var(--status-danger);
+}
+
+/* User Selection Login Page styling */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 3rem;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 2rem;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+body.dark-mode .profile-card {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.profile-card:hover {
+    transform: translateY(-8px);
+    background: var(--card-bg);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px -10px var(--primary-glow-heavy);
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--primary-glow-heavy);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    border: 3px solid var(--card-border-glow);
+    transition: transform 0.3s ease;
+}
+
+.profile-card:hover .profile-avatar {
+    transform: scale(1.1);
+}
+
+.profile-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+/* Image preview for receipt */
+.image-preview-box {
+    border: 2px dashed var(--card-border);
+    border-radius: 20px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.image-preview-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.image-preview-box .placeholder-text {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.image-preview-box .placeholder-text i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* Mobile Sidebar Toggle Hamburger */
+.mobile-header {
+    display: none;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--sidebar-border);
+    padding: 1rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.sidebar-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS — Mobile Optimization
+   ============================================================ */
+
+/* ── Tablet / Small Desktop (< 992px) — sidebar collapse ── */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 0 0 40px rgba(0,0,0,0.15);
+    }
+    .app-sidebar.show {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 1.25rem 1.25rem;
+    }
+    .mobile-header {
+        display: flex;
+    }
+    .page-title h1 {
+        font-size: 1.45rem;
+    }
+    .top-navbar {
+        margin-bottom: 1.5rem;
+    }
+    /* Metric cards slightly smaller */
+    .metric-value {
+        font-size: 1.5rem;
+    }
+    .metric-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 17px;
+    }
+}
+
+/* ── Mobile (< 768px) — full mobile layout ── */
+@media (max-width: 767.98px) {
+    /* Layout & spacing */
+    .main-content {
+        padding: 1rem 0.9rem;
+    }
+    .glass-card {
+        padding: 1.25rem;
+        border-radius: 20px;
+    }
+    .top-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 1.25rem;
+    }
+    .navbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .page-title h1 {
+        font-size: 1.3rem;
+        letter-spacing: -0.5px;
+    }
+    .page-title p {
+        font-size: 0.82rem;
+    }
+
+    /* Metric cards */
+    .metric-card {
+        gap: 12px;
+    }
+    .metric-value {
+        font-size: 1.35rem;
+        letter-spacing: -0.5px;
+    }
+    .metric-title {
+        font-size: 0.75rem;
+    }
+    .metric-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 16px;
+        border-radius: 14px;
+        flex-shrink: 0;
+    }
+
+    /* Tables — reduce padding, smaller font */
+    .table-glass th,
+    .table-glass td {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+    }
+    .table-glass th {
+        font-size: 0.72rem;
+    }
+
+    /* Action buttons in tables — stack vertically */
+    .table-glass td .d-flex.gap-2 {
+        flex-direction: column;
+        gap: 5px !important;
+        align-items: stretch;
+    }
+    .table-glass td .d-flex.gap-2 .btn-glass,
+    .table-glass td .d-flex.gap-2 form,
+    .table-glass td .d-flex.gap-2 button {
+        width: 100% !important;
+        justify-content: center !important;
+        font-size: 0.77rem;
+    }
+
+    /* Filter card rows — full width selects */
+    .glass-card .row.g-3 > div[class*="col-md"] {
+        width: 100% !important;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Pembayaran: Aksi Pencatatan column — force stack */
+    td .d-flex.justify-content-center.gap-2.w-100 {
+        flex-direction: column !important;
+        gap: 5px !important;
+    }
+    td .d-flex.justify-content-center.gap-2.w-100 form,
+    td .d-flex.justify-content-center.gap-2.w-100 button {
+        width: 100% !important;
+    }
+
+    /* Badge status — slightly smaller */
+    .badge-status {
+        padding: 4px 10px;
+        font-size: 0.72rem;
+    }
+
+    /* Quick chips — smaller on mobile */
+    .chip {
+        padding: 0.32rem 0.7rem;
+        font-size: 0.72rem;
+    }
+
+    /* Card header flex — wrap on mobile */
+    .glass-card .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* DataTables search / length controls */
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_length {
+        float: none;
+        text-align: left;
+        margin-bottom: 0.5rem;
+    }
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        margin-top: 4px;
+        display: block;
+    }
+
+    /* Matrix tab control — wrap */
+    .glass-tab-control {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .btn-tab {
+        padding: 5px 12px;
+        font-size: 0.72rem;
+    }
+
+    /* Navbar clock hidden (already d-none d-md-flex) but ensure theme toggle stays */
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    /* Profile grid (login select user) */
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    .profile-avatar {
+        width: 54px;
+        height: 54px;
+        font-size: 1.5rem;
+    }
+    .login-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ── Small Mobile (< 576px) ── */
+@media (max-width: 575.98px) {
+    .main-content {
+        padding: 0.75rem 0.75rem;
+    }
+    .glass-card {
+        padding: 1rem;
+        border-radius: 16px;
+    }
+    .page-title h1 {
+        font-size: 1.2rem;
+    }
+    /* Metric value even smaller */
+    .metric-value {
+        font-size: 1.2rem;
+    }
+    /* Profile grid single column on very small */
+    .profile-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .login-card {
+        padding: 1.5rem 1rem;
+    }
+    .profile-card {
+        padding: 1rem 0.75rem;
+    }
+    .profile-avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+    /* Navbar actions */
+    .top-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .navbar-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    /* Charts shorter on mobile */
+    .chart-container {
+        height: 200px !important;
+    }
+    /* Chip wrap tighter */
+    .quick-chips {
+        gap: 0.35rem;
+    }
+    .chip {
+        padding: 0.28rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    /* Table font very small */
+    .table-glass th,
+    .table-glass td {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+    }
+}
+
+/* ── Extra Small (< 480px) — phone portrait ── */
+@media (max-width: 479.98px) {
+    .main-content {
+        padding: 0.6rem;
+    }
+    .glass-card {
+        padding: 0.9rem;
+        border-radius: 14px;
+    }
+    /* Single column metric rows */
+    .row.g-4 > .col-md-4,
+    .row.g-4 > .col-md-6 {
+        width: 100%;
+    }
+    /* Summary public board */
+    .d-flex.gap-4 {
+        gap: 1rem !important;
+    }
+    /* Realtime clock pill smaller */
+    .realtime-clock-wrap {
+        padding: 0.4rem 1rem;
+        gap: 0.6rem;
+    }
+    .clock-time {
+        font-size: 1.05rem;
+        letter-spacing: 2px;
+    }
+    .clock-date {
+        font-size: 0.72rem;
+    }
+    /* Public navbar compact */
+    .public-navbar {
+        padding: 0.75rem 1rem !important;
+    }
+    .public-content {
+        padding: 1rem !important;
+    }
+    .board-header h1 {
+        font-size: 1.5rem !important;
+    }
+    /* matrix table header title smaller */
+    .glass-card h5 {
+        font-size: 0.9rem;
+    }
+}
+
+/* Print Styles optimization for Laporan PDF */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .app-sidebar, .mobile-header, .top-navbar, .theme-toggle, .btn-glass, .print-hide {
+        display: none !important;
+    }
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+    .glass-card {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+    }
+    .table-glass th {
+        background: #f1f5f9 !important;
+        color: black !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+    .table-glass td {
+        border: 1px solid #cbd5e1 !important;
+    }
+}
+
+/* Dark Mode Bootstrap Utility Overrides & Fixes */
+body.dark-mode .text-muted,
+body.dark-mode .text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode .text-dark {
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .bg-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .border {
+    border-color: var(--card-border) !important;
+}
+
+body.dark-mode hr {
+    background-color: var(--card-border) !important;
+    opacity: 0.2;
+}
+
+/* DataTables Dark Mode styling adjustments */
+body.dark-mode .dataTables_wrapper,
+body.dark-mode .dataTables_info,
+body.dark-mode .dataTables_paginate,
+body.dark-mode .dataTables_length,
+body.dark-mode .dataTables_filter {
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode .dataTables_wrapper .dataTables_paginate .paginate_button.active .page-link {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: white !important;
+}
+
+body.dark-mode .dataTables_wrapper .dataTables_paginate .page-link {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode .dataTables_wrapper .dataTables_paginate .page-link:hover {
+    color: var(--primary) !important;
+}
+
+body.dark-mode .dataTables_wrapper .dataTables_filter input,
+body.dark-mode .dataTables_wrapper .dataTables_length select {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px;
+    padding: 6px 12px;
+}
+
+/* SweetAlert2 Dark Mode tweaks */
+body.dark-mode .swal2-popup {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode .swal2-title,
+body.dark-mode .swal2-html-container {
+    color: #f8fafc !important;
+}
+
+/* Table Dark Mode overrides */
+body.dark-mode table,
+body.dark-mode table.table-glass,
+body.dark-mode .table-glass td,
+body.dark-mode .table-glass th {
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .table-glass th {
+    color: var(--text-secondary) !important;
+}
+
+body.dark-mode code {
+    color: #fda4af !important; /* light rose/pink for code tags */
+    background-color: rgba(244, 63, 94, 0.1) !important;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   Matrix Transparency Board Enhancements (Premium Segmented Tabs & Indicators)
+   ========================================================================== */
+
+/* Glass Tab Control (iOS Style) */
+.glass-tab-control {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 4px;
+    margin: 0 auto;
+}
+
+body.dark-mode .glass-tab-control {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.btn-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 6px 18px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 14px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.btn-tab:hover {
+    color: var(--text-primary);
+}
+
+.btn-tab.active {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 10px var(--primary-glow);
+}
+
+/* Matrix Indicator Pills */
+.indicator-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
+    min-width: 58px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+
+.indicator-pill i {
+    font-size: 0.72rem;
+}
+
+.bg-emerald-dim {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+    color: #10b981 !important;
+}
+
+.bg-warning-dim {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.2) !important;
+    color: #f59e0b !important;
+}
+
+.bg-danger-dim {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+    color: #ef4444 !important;
+}
+
+body.dark-mode .indicator-pill {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Visibility toggles based on matrix mode */
+.table-matrix .mode-all-view,
+.table-matrix .mode-wifi-view,
+.table-matrix .mode-listrik-view {
+    display: none !important;
+}
+
+.table-matrix.mode-all .mode-all-view {
+    display: flex !important;
+}
+
+.table-matrix.mode-wifi .mode-wifi-view {
+    display: flex !important;
+}
+
+.table-matrix.mode-listrik .mode-listrik-view {
+    display: flex !important;
+}
+
+/* Matrix Column Header transitions */
+.table-matrix th, 
+.table-matrix td {
+    transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   Glassmorphism Modals (Premium Glass & Theme-Aware)
+   ========================================================================== */
+.modal-glass {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(25px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(160%) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: 30px !important;
+    box-shadow: var(--shadow-medium) !important;
+    color: var(--text-primary) !important;
+}
+
+body.dark-mode .modal-glass {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.modal-backdrop {
+    backdrop-filter: blur(6px);
+    background-color: rgba(15, 23, 42, 0.4) !important;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Glass close button styling */
+.modal-glass .btn-close {
+    background-color: rgba(255, 255, 255, 0.1);
+    opacity: 0.8;
+    transition: all 0.2s ease;
+    border: 1px solid var(--card-border);
+}
+
+.modal-glass .btn-close:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+body.dark-mode .modal-glass .btn-close {
+    filter: invert(1) grayscale(1) brightness(2);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .modal-glass .btn-close:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ============================================================
+   REALTIME CLOCK — Global (Admin Navbar + Public Board)
+   ============================================================ */
+
+/* Digit fade-slide animation on each second tick */
+@keyframes clockTick {
+    0%   { opacity: 1;   transform: translateY(0);    }
+    20%  { opacity: 0;   transform: translateY(-5px); }
+    40%  { opacity: 0;   transform: translateY(5px);  }
+    60%  { opacity: 1;   transform: translateY(0);    }
+    100% { opacity: 1;   transform: translateY(0);    }
+}
+
+/* Pulse seconds highlight */
+@keyframes secondsPulse {
+    0%, 49%  { opacity: 1; }
+    50%, 100% { opacity: 0.55; }
+}
+
+/* ── Admin top-navbar inline clock ── */
+.navbar-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.25;
+    min-width: 120px;
+}
+.navbar-clock .nc-date {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+.navbar-clock .nc-time {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+.navbar-clock .nc-time.ticking {
+    animation: clockTick 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ── Public board header pill clock ── */
+.realtime-clock-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1rem;
+    padding: 0.55rem 1.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08), inset 0 1px 1px rgba(255,255,255,0.15);
+    transition: box-shadow 0.4s ease;
+}
+.realtime-clock-wrap:hover {
+    box-shadow: 0 6px 32px rgba(16,185,129,0.18), inset 0 1px 1px rgba(255,255,255,0.2);
+}
+body.dark-mode .realtime-clock-wrap {
+    background: rgba(0,0,0,0.28);
+    border-color: rgba(255,255,255,0.07);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+.realtime-clock-wrap .clock-sep {
+    width: 1px;
+    height: 22px;
+    background: linear-gradient(to bottom, transparent, var(--card-border), transparent);
+}
+.clock-date {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+.clock-time {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    will-change: opacity, transform;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+}
+.clock-time.ticking {
+    animation: clockTick 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.clock-secs {
+    opacity: 1;
+    animation: secondsPulse 1s step-end infinite;
+}
+
+/* ============================================================
+   CATATAN / KETERANGAN — Quick Chips & Badge
+   ============================================================ */
+
+.quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}
+
+/* Chip pill — solid visible style */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    /* Solid border + subtle tinted background */
+    border: 1.5px solid rgba(100, 116, 139, 0.5);
+    background: rgba(100, 116, 139, 0.12);
+    color: #94a3b8;
+    transition: background 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.01em;
+}
+
+.chip i {
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.chip:hover {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #10b981;
+    color: #10b981;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.chip.chip-active,
+.chip:active {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: #10b981;
+    color: #10b981;
+    transform: translateY(0);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* Dark mode — slightly brighter base so border is always visible */
+body.dark-mode .chip {
+    border-color: rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.08);
+    color: #94a3b8;
+}
+body.dark-mode .chip:hover {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #10b981;
+}
+body.dark-mode .chip.chip-active {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+    color: #10b981;
+}
+
+/* Catatan badge shown in table rows */
+.catatan-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: var(--primary);
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: default;
+    transition: background 0.2s;
+}
+.catatan-badge:hover {
+    background: rgba(16, 185, 129, 0.15);
+    max-width: none; /* expand on hover to show full text */
+    z-index: 5;
+    position: relative;
+}
+
+body.dark-mode .catatan-badge {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.25);
+}
